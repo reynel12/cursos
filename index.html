@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mis Cursos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   ESTILOS GENERALES
+   ========================= */
+*{
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.7)),
+    url("https://i.pinimg.com/1200x/41/eb/81/41eb81cefadc6bf25f6e08b4dd718823.jpg");
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+}
+
+/* =========================
+   LOGIN (NO TOCADO EN DISEÑO)
+   ========================= */
+.login-container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.login-box{
+  width:340px;
+  padding:30px;
+  background:rgba(255,255,255,.12);
+  backdrop-filter: blur(8px);
+  border-radius:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);
+  position:relative;
+}
+
+.login-box img{
+  width:120px;
+  opacity:.25;
+  position:absolute;
+  top:-20px;
+  right:-20px;
+}
+
+.login-box h2{
+  margin-top:0;
+  margin-bottom:5px;
+}
+
+.login-box p{
+  color:#ddd;
+  font-size:14px;
+}
+
+.login-box input{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+  border-radius:12px;
+  border:none;
+  outline:none;
+}
+
+.login-box button{
+  width:100%;
+  padding:12px;
+  margin-top:18px;
+  border:none;
+  border-radius:12px;
+  font-weight:bold;
+  cursor:pointer;
+  background:#4ade80;
+  color:#000;
+}
+
+.login-box button:hover{
+  background:#22c55e;
+}
+
+/* Error bonito (solo agregado, no cambia el diseño) */
+.error{
+  display:none;
+  margin-top:12px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:rgba(255,0,0,.15);
+  border:1px solid rgba(255,0,0,.35);
+  color:#ffdede;
+  font-size:14px;
+  font-weight:bold;
+}
+
+/* =========================
+   PÁGINA CURSOS (MISMO MODELO)
+   ========================= */
+.cursos{
+  display:none;
+  padding:30px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin-bottom:25px;
+  flex-wrap:wrap;
+}
+
+header h1{
+  margin:0;
+}
+
+/* Botones arriba */
+.top-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.top-actions button{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid rgba(255,255,255,.25);
+  background:rgba(255,255,255,.12);
+  color:#fff;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.top-actions button:hover{
+  background:rgba(255,255,255,.18);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:18px;
+}
+
+.card{
+  background:rgba(255,255,255,.12);
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);
+}
+
+.card h3{
+  margin-top:0;
+}
+
+.card p{
+  color:#ddd;
+  font-size:14px;
+}
+
+/* Botones dentro de tarjetas */
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+
+.btnLink{
+  display:inline-block;
+  padding:10px 14px;
+  background:#38bdf8;
+  color:#000;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:bold;
+}
+
+.btnLink:hover{
+  background:#0ea5e9;
+}
+
+.btnGhost{
+  display:inline-block;
+  padding:10px 14px;
+  background:rgba(0,0,0,.18);
+  border:1px solid rgba(255,255,255,.22);
+  color:#fff;
+  text-decoration:none;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btnGhost:hover{
+  background:rgba(0,0,0,.28);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="login-container" id="login">
+  <div class="login-box">
+    <img src="https://cdn-icons-png.flaticon.com/512/906/906343.png" alt="">
+    <h2>Mis Cursos</h2>
+    <p>Accede a tu panel personal</p>
+
+    <input id="user" type="text" placeholder="Usuario">
+    <input id="pass" type="password" placeholder="Contraseña">
+    <button onclick="entrar()">Ingresar</button>
+
+    <div class="error" id="err">Usuario o contraseña incorrectos</div>
+  </div>
+</div>
+
+<!-- CURSOS -->
+<div class="cursos" id="cursos">
+  <header>
+    <h1>📚 Mis Cursos</h1>
+
+    <div class="top-actions">
+      <button onclick="salir()">Salir</button>
+    </div>
+  </header>
+
+  <div class="grid">
+
+    <div class="card">
+      <h3>Office PRO</h3>
+      <p>Excel · PowerPoint · Power BI · Word</p>
+      <div class="actions">
+        <a class="btnLink" href="https://ciaringenieros.com/escritorio/" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://ciaringenieros.com/escritorio/', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>MegaPack 100 Cursos</h3>
+      <p>Más de 100 cursos de distintas materias</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/18gyIKlConhxew-_w_x6a6LZn8WTRXaOS" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/18gyIKlConhxew-_w_x6a6LZn8WTRXaOS', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>300 Dashboards Excel</h3>
+      <p>Pack de plantillas y dashboards</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/1m_fN3NtyGTAomXlpLVnhdt0DXqgTKCDK" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/1m_fN3NtyGTAomXlpLVnhdt0DXqgTKCDK', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <!-- SEPARADO: PROGRAMACIÓN -->
+    <div class="card">
+      <h3>Lenguajes de Programación</h3>
+      <p>C++, Java, etc (carpetas y material)</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/1g4VxjHP0w8q7k30IodJgT-OZJVFTOwXz?usp=sharing" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/1g4VxjHP0w8q7k30IodJgT-OZJVFTOwXz?usp=sharing', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <!-- SEPARADO: HACKING ÉTICO -->
+    <div class="card">
+      <h3>Hacking Ético</h3>
+      <p>Curso y recursos de seguridad</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/1GgZU6cMa0qBvr-4pfmXDVF3FuDlNpJyO" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/1GgZU6cMa0qBvr-4pfmXDVF3FuDlNpJyO', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <!-- FALTABA: SERVICIO TÉCNICO -->
+    <div class="card">
+      <h3>Servicio Técnico</h3>
+      <p>PC · Laptop · Celulares · Programas</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/1HVa2LyG_66xyq3MRKPQYN3SJORY4d_9z" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/1HVa2LyG_66xyq3MRKPQYN3SJORY4d_9z', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Python Completo</h3>
+      <p>Básico a Avanzado (carpetas por niveles)</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/folders/1usMhOUiWXcf4Df4_VJE-6fFM-uChm-EV" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/folders/1usMhOUiWXcf4Df4_VJE-6fFM-uChm-EV', this)">Copiar link</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Academias + Simulacros</h3>
+      <p>Universidades y exámenes</p>
+      <div class="actions">
+        <a class="btnLink" href="https://drive.google.com/drive/u/0/folders/1Mn_zvTYOMuE034l92NzXv0obgKLV-J8u" target="_blank">Abrir</a>
+        <button class="btnGhost" onclick="copiar('https://drive.google.com/drive/u/0/folders/1Mn_zvTYOMuE034l92NzXv0obgKLV-J8u', this)">Copiar link</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+/* ✅ Validación real (JS) */
+function entrar(){
+  const u = document.getElementById("user").value.trim();
+  const p = document.getElementById("pass").value.trim();
+  const err = document.getElementById("err");
+
+  if(u === "REYNEL" && p === "73540986"){
+    err.style.display="none";
+    document.getElementById("login").style.display="none";
+    document.getElementById("cursos").style.display="block";
+  } else {
+    err.style.display="block";
+  }
+}
+
+function salir(){
+  document.getElementById("cursos").style.display="none";
+  document.getElementById("login").style.display="flex";
+  document.getElementById("user").value = "";
+  document.getElementById("pass").value = "";
+  document.getElementById("err").style.display="none";
+  cerrarCuentas();
+}
+
+
+/* Copiar */
+function copiar(texto, btn){
+  navigator.clipboard.writeText(texto);
+  const old = btn.textContent;
+  btn.textContent = "¡Copiado! ✅";
+  setTimeout(()=>btn.textContent=old, 1200);
+}
+
+function copiarTexto(id, btn){
+  const t = document.getElementById(id).textContent.trim();
+  copiar(t, btn);
+}
+</script>
+
+</body>
+</html>
